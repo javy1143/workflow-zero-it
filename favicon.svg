@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wz-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0A0D"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="wz-cyan" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#00E4EA"/>
+      <stop offset="72%" stop-color="#0CE2EC"/>
+      <stop offset="100%" stop-color="#003B46"/>
+    </linearGradient>
+    <linearGradient id="wz-border" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E4EA" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#003B46" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#wz-bg)" stroke="url(#wz-border)" stroke-width="2"/>
+  <!-- Stylized geometric WZ0 monogram mark -->
+  <path d="M11 20.5L18.5 43.5L24.2 29.8L29.8 43.5L38 22.5" stroke="url(#wz-cyan)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35.5 21H52L37.5 43H51.5" stroke="url(#wz-cyan)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48.5" cy="36.5" r="5.2" stroke="#00E4EA" stroke-width="3.2" fill="#000000"/>
+</svg>
