@@ -220,7 +220,6 @@
   const estAfterHoursLabel = document.getElementById("estAfterHoursLabel");
   const estAfterHoursAmt = document.getElementById("estAfterHoursAmt");
   const estEffectiveSeat = document.getElementById("estEffectiveSeat");
-  const estAnnual = document.getElementById("estAnnual");
 
   function fmtCurrency(amount) {
     return "$" + Math.round(amount).toLocaleString("en-US");
@@ -241,7 +240,6 @@
       state.afterHours && afterHoursRaw < PRICING.afterHoursFloor;
 
     const monthlyTotal = baseTotal + sitesTotal + afterHoursTotal;
-    const annualTotal = monthlyTotal * 12;
     const effectivePerSeat = monthlyTotal / state.seats;
 
     return {
@@ -253,7 +251,6 @@
       afterHoursTotal,
       afterHoursFloorApplied,
       monthlyTotal,
-      annualTotal,
       effectivePerSeat,
     };
   }
@@ -303,7 +300,6 @@
     }
 
     estEffectiveSeat.textContent = "$" + res.effectivePerSeat.toFixed(2) + "/seat";
-    estAnnual.textContent = fmtCurrency(res.annualTotal) + "/yr";
   }
 
   if (estSeats) {
@@ -344,17 +340,22 @@
     });
   }
 
-  // Pricing card CTA buttons pre-select plan in form
+  // Pricing card CTA buttons pre-select plan in hidden form field & show banner
   document.querySelectorAll("[data-select-plan]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const planKey = btn.getAttribute("data-select-plan");
       setPlan(planKey);
+      const planLabel =
+        planKey === "core"
+          ? "Workflow Zero Core ($135/seat)"
+          : "Workflow Zero Complete ($175/seat)";
       const leadPlan = document.getElementById("leadPlan");
       if (leadPlan) {
-        leadPlan.value =
-          planKey === "core"
-            ? "Workflow Zero Core ($135/seat)"
-            : "Workflow Zero Complete ($175/seat)";
+        leadPlan.value = planLabel;
+      }
+      if (formEstimateBanner) {
+        formEstimateBanner.textContent = "Selected Plan: " + planLabel;
+        formEstimateBanner.classList.add("visible");
       }
     });
   });
@@ -467,8 +468,8 @@
         phone ? "Phone: " + phone : null,
         "Company: " + company,
         "Team Size: " + seats + " seats",
-        "Plan Interest: " + plan,
-        "Current Environment: " + env,
+        plan ? "Plan Interest: " + plan : null,
+        env ? "Current Environment: " + env : null,
         est ? "Estimator Snapshot: " + est : null,
         notes ? "Notes: " + notes : null,
       ]
@@ -529,7 +530,7 @@
             "! Your discovery call request has been received. Expect a personal reply within 1 business day (Mon to Fri, 8:00 AM to 6:00 PM EST)."
           : "Thanks, " +
             name +
-            "! Your request summary is ready below. Click 'Open in Email Client' or 'Copy Request Summary' to send it straight to Javi, or book a slot on our live calendar or call (786) 548-0613.";
+            "! Your request summary is ready below. Click 'Open in Email Client' or 'Copy Request Summary' to send it straight to our team, or book a slot on our live calendar or call (786) 548-0613.";
       }
 
       discoveryForm.style.display = "none";
