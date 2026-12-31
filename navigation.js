@@ -14,4 +14,6 @@ document.addEventListener('keydown', event => {
 menu.addEventListener('click', event => {
   if (event.target.closest('a')) menu.open = false;
 });
-window.addEventListener('pageshow', () => { menu.open = false; });
+window.addEventListener('pageshow', event => {
+  if (event.persisted) menu.open = false;
+});
