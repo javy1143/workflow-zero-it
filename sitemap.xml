@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.workflowzeroit.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.workflowzeroit.com/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.workflowzeroit.com/terms.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://www.workflowzeroit.com/</loc></url>
+  <url><loc>https://www.workflowzeroit.com/it-support</loc></url>
+  <url><loc>https://www.workflowzeroit.com/microsoft-365</loc></url>
+  <url><loc>https://www.workflowzeroit.com/cybersecurity</loc></url>
+  <url><loc>https://www.workflowzeroit.com/office-wifi</loc></url>
+  <url><loc>https://www.workflowzeroit.com/backups</loc></url>
+  <url><loc>https://www.workflowzeroit.com/it-projects</loc></url>
+  <url><loc>https://www.workflowzeroit.com/privacy</loc></url>
+  <url><loc>https://www.workflowzeroit.com/terms</loc></url>
 </urlset>
